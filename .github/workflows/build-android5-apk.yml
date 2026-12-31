@@ -41,8 +41,10 @@ jobs:
       - name: Build Android 5.0 (API 21) debug APK
         env:
           ANDROID_API: '21'
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          echo "ANDROID_HOME=$ANDROID_HOME NDK=$ANDROID_NDK_HOME"
+          ls "$ANDROID_NDK_HOME" >/dev/null || { echo "NDK missing"; ls "$ANDROID_HOME/ndk" || true; exit 1; }
           chmod +x tv/android/gradlew scripts/build-android-tv.sh scripts/build-android-tv-core.sh scripts/build-android-tv-audio.sh
           ./scripts/build-android-tv.sh --api22 debug
 
