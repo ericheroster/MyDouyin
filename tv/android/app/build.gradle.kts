@@ -12,7 +12,7 @@ val keystore = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
-// -Papi22=true (scripts/build-android-tv.sh --api22) builds the Android 5.1 package
+// -Papi22=true (scripts/build-android-tv.sh --api22) builds the Android 5.0 package
 // (#144): its own application id, build directory and Go core, and the last
 // AndroidX/Media3/Coil releases that still support API 22. The default build is unchanged.
 val api22 = providers.gradleProperty("api22").map(String::toBoolean).getOrElse(false)
@@ -29,7 +29,7 @@ android {
 
     defaultConfig {
         applicationId = "dev.margbug.mydouyin.tv"
-        minSdk = if (api22) 22 else 23
+        minSdk = if (api22) 21 else 23
         if (api22) applicationIdSuffix = ".legacy"
         targetSdk = 35
         // The mobile track's version (mobile-version.txt, or -PmobileVersion from release scripts),
@@ -41,7 +41,7 @@ android {
             ?: error("invalid version in mobile-version.txt: $mobileVersionText")
         val (major, minor, patch) = mobile.destructured
         versionCode = major.toInt() * 10000 + minor.toInt() * 100 + patch.toInt()
-        versionName = "$major.$minor.$patch-tv" + if (api22) "-api22" else ""
+        versionName = "$major.$minor.$patch-tv" + if (api22) "-api21" else ""
     }
 
     splits {
